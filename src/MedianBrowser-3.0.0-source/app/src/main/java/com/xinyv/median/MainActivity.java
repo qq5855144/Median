@@ -959,7 +959,7 @@ public final class MainActivity extends Activity implements McpController.UiBind
         WebViewPolicy.applySecureDefaults(settings, WebSettings.LOAD_DEFAULT);
         settings.setLoadsImagesAutomatically(true);
         settings.setLoadWithOverviewMode(false);
-        settings.setUseWideViewPort(false);
+        settings.setUseWideViewPort(true);  // 尊重页面声明的 viewport meta（含动态注入），修复宽视口异常
         settings.setMediaPlaybackRequiresUserGesture(true);
         // target=_blank and user-gesture popups are promoted to real browser tabs.
         settings.setSupportMultipleWindows(true);
@@ -7294,7 +7294,9 @@ public final class MainActivity extends Activity implements McpController.UiBind
             settings.setUseWideViewPort(true);
             settings.setLoadWithOverviewMode(true);
         } else {
-            settings.setUseWideViewPort(false);
+            // 移动非桌面模式也尊重页面声明的 viewport meta（useWideViewPort=true），
+            // 使动态注入的 meta 生效、宽视口页面正确显示；loadWithOverviewMode 保持 false 避免整页缩略。
+            settings.setUseWideViewPort(true);
             settings.setLoadWithOverviewMode(false);
         }
         if (!desiredUserAgent.equals(settings.getUserAgentString())) settings.setUserAgentString(desiredUserAgent);
